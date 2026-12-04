@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07060c">
+  <title>پنل مدیریت | MUSIC._.045</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar glass">
+    <a class="brand" href="index.html">MUSIC<span>._.045</span></a>
+    <div class="top-actions">
+      <a class="site-link" href="index.html">مشاهده سایت ↗</a>
+      <button class="btn btn-ghost" id="exportBtn">خروجی گرفتن از لیست</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <div><p class="eyebrow">CONTROL CENTER</p><h1>پنل مدیریت موسیقی</h1><p class="muted">آهنگ‌ها و ویدیوهای سایتت رو از همین‌جا مدیریت کن.</p></div>
+      <div class="live-pill"><i></i> پنل آنلاین</div>
+    </section>
+
+    <section class="stats">
+      <article class="stat glass"><span>مجموع محتوا</span><strong id="totalCount">۰</strong></article>
+      <article class="stat glass"><span>آهنگ‌ها</span><strong id="audioCount">۰</strong></article>
+      <article class="stat glass"><span>ویدیوها</span><strong id="videoCount">۰</strong></article>
+    </section>
+
+    <details class="panel glass gh" id="ghBox">
+      <summary>⚙️ اتصال به گیت‌هاب (فقط بار اول)</summary>
+      <div class="two"><input id="ghOwner" dir="ltr" placeholder="GitHub username"><input id="ghRepo" dir="ltr" placeholder="repo name"><input id="ghBranch" dir="ltr" placeholder="main"><input id="ghToken" dir="ltr" type="password" autocomplete="off" placeholder="token"></div>
+      <button class="btn btn-primary" type="button" id="ghSave">ذخیره و اتصال</button>
+      </details>
+    <small id="ghStatus" class="field-status"></small>
+    <section class="workspace">
+      <section class="panel glass editor">
+        <div class="panel-head"><div><p class="eyebrow">CONTENT EDITOR</p><h2 id="formTitle">افزودن محتوای جدید</h2></div><span class="plus">＋</span></div>
+        <form id="songForm">
+          <input type="hidden" id="editId">
+          <label>نام آهنگ / ویدیو<input id="title" required maxlength="90" placeholder="مثلاً QRQ"></label>
+          <label>نام خواننده<input id="artist" required maxlength="70" placeholder="مثلاً SAJAD"></label>
+          <div class="two">
+            <label>دسته‌بندی<select id="artistKey"></select></label>
+            <label>نوع محتوا<select id="type"><option value="audio">آهنگ صوتی</option><option value="video">ویدیو</option></select></label>
+          </div>
+          <section class="category-box" aria-label="مدیریت دسته‌بندی">
+            <strong>ساخت دسته‌بندی جدید</strong>
+            <div class="category-tools">
+              <input id="newCategory" type="text" maxlength="40" placeholder="اسم دسته جدید را بنویس...">
+              <button class="btn btn-ghost" type="button" id="addCategoryBtn">＋ افزودن دسته</button>
+            </div>
+            <small id="categoryStatus" class="field-status">دسته‌های ساخته‌شده در فهرست دسته‌بندی بالا قرار می‌گیرند.</small>
+          </section>
+          <div class="field"><label for="cover">لینک یا آدرس عکس کاور</label>
+            <div class="paste-row"><input id="cover" type="text" dir="ltr" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://...  یا  COVER/file"><button class="btn btn-ghost paste-btn" type="button" data-paste="cover">چسباندن</button><label class="btn btn-ghost paste-btn file-btn">انتخاب فایل<input type="file" accept="image/*" data-pick="cover" hidden></label></div>
+          </div>
+          <div class="field"><label for="media">لینک یا آدرس آهنگ / ویدیو</label>
+            <div class="paste-row"><input id="media" type="text" dir="ltr" inputmode="url" spellcheck="false" autocomplete="off" required placeholder="https://...  یا  SONG/file"><button class="btn btn-ghost paste-btn" type="button" data-paste="media">چسباندن</button><label class="btn btn-ghost paste-btn file-btn">انتخاب فایل<input type="file" accept="audio/*,video/*" data-pick="media" hidden></label></div>
+          </div>
+          <p class="hint">فایل رو انتخاب کن یا لینک مستقیم بذار. با زدن «ذخیره» فایل روی گیت‌هاب آپلود و برای همه منتشر می‌شه.</p>
+          <div class="form-actions"><button class="btn btn-primary" type="submit" id="saveBtn">ذخیره محتوا</button><button class="btn btn-ghost" type="button" id="cancelBtn">پاک کردن فرم</button></div>
+        </form>
+      </section>
+
+      <section class="panel glass library">
+        <div class="panel-head list-head"><div><p class="eyebrow">YOUR LIBRARY</p><h2>مدیریت محتوا</h2></div><span class="count" id="listCount">۰ مورد</span></div>
+        <div class="toolbar"><input id="search" placeholder="جست‌وجوی آهنگ یا خواننده..."><select id="filter"><option value="all">همه محتوا</option><option value="audio">فقط آهنگ‌ها</option><option value="video">فقط ویدیوها</option></select></div>
+        <div class="cat-bar" id="catBar"></div>
+        <div class="song-list" id="songList"></div>
+        <div class="empty" id="emptyState" hidden>موردی پیدا نشد.</div>
+      </section>
+    </section>
+    <p class="footnote">تغییرات مستقیم توی ریپوی گیت‌هاب ذخیره می‌شن.</p>
+  </main>
+  <input type="file" id="importFile" accept="application/json" hidden>
+  <script src="seed.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
